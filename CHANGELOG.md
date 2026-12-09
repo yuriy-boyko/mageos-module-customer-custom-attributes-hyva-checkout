@@ -6,6 +6,10 @@ and the module uses [Semantic Versioning](https://semver.org/). The version alwa
 
 For what the module does, see the [user guide](https://github.com/yuriy-boyko/mageos-module-customer-custom-attributes/blob/main/docs/guide/README.md) of the main module.
 
+## [0.1.1] - 2026-12-09
+
+No changes of its own; released together with the main module `0.1.1`, which it now requires (`^0.1.1`).
+
 ## [0.1.0] - 2026-11-23
 
 Initial version.

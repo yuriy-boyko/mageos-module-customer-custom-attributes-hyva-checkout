@@ -2,7 +2,7 @@
 
 Hyvä Checkout integration for [mage-os/module-customer-custom-attributes](https://github.com/yuriy-boyko/mageos-module-customer-custom-attributes).
 
-Version 0.1.0, initial version. **The version always follows the main module**: both packages are tagged with the same version
+Version 0.1.1. **The version always follows the main module**: both packages are tagged with the same version
 and should be installed on the same version.
 
 Install it together with Hyvä Checkout **1.3.15 or newer** (the first version with the EAV address attributes the main module hooks
