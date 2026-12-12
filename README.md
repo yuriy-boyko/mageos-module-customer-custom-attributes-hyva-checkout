@@ -1,13 +1,13 @@
 # MageOS_CustomerCustomAttributesHyvaCheckout
 
-Hyvä Checkout integration for [mage-os/module-customer-custom-attributes](https://github.com/yuriy-boyko/mageos-module-customer-custom-attributes).
+Hyvä Checkout integration for [mage-os/module-customer-custom-attributes](https://github.com/mage-os-lab/module-customer-custom-attributes).
 
 Version 0.1.2. **The version always follows the main module**: both packages are tagged with the same version
 and should be installed on the same version.
 
 Install it together with Hyvä Checkout **1.3.15 or newer** (the first version with the EAV address attributes the main module hooks
 into); 1.3.15 is the minimum. The same code runs on Hyvä Checkout 1.3 (Magewire 1) and 3.x (Magewire 3): see "Hyvä Checkout
-versions" below. It is tested in stores on 1.3.15 and 3.0.2. The main module works without it (the custom address attributes are then simply not
+versions" below. It is tested in stores on 1.3.15 and 3.0.2, with Magento 2.4.9; it is not tested on older Magento versions. The main module works without it (the custom address attributes are then simply not
 changed in the checkout by rules); the main module cannot contain this code because its classes implement Hyvä Checkout
 interfaces, which would break `setup:di:compile` on stores without Hyvä Checkout.
 
@@ -57,6 +57,10 @@ composer require mage-os/module-customer-custom-attributes-hyva-checkout
 bin/magento module:enable MageOS_CustomerCustomAttributesHyvaCheckout
 bin/magento setup:upgrade
 ```
+
+## Security
+
+Please report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
 
 ## License
 

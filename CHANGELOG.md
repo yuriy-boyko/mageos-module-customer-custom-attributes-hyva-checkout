@@ -4,7 +4,21 @@ All notable changes to this module are documented here. The format follows [Keep
 and the module uses [Semantic Versioning](https://semver.org/). The version always follows the main module
 `mage-os/module-customer-custom-attributes`: both packages are tagged together.
 
-For what the module does, see the [user guide](https://github.com/yuriy-boyko/mageos-module-customer-custom-attributes/blob/main/docs/guide/README.md) of the main module.
+For what the module does, see the [user guide](https://github.com/mage-os-lab/module-customer-custom-attributes/blob/main/docs/guide/README.md) of the main module.
+
+## [Unreleased]
+
+### Added
+- `SECURITY.md`: how to report a vulnerability.
+- CI runs the Magento coding standard (`phpcs.xml.dist`, line length not enforced); Dependabot keeps Composer and GitHub Actions
+  current.
+
+### Changed
+- PHPStan runs at level 8 (was 5), with a null check in the address form modifier for it.
+- `composer.json` requires version ranges instead of `*` and open-ended `>=` constraints: Hyvä Checkout `^1.3.15 || ^3.0`,
+  Magewire `^1.13 || ^3.0`.
+- `composer.json` has no `version` field any more: the version comes from the git tag. `main` is aliased to `0.1.x-dev`.
+- The Composer package now includes `phpstan.neon.dist`.
 
 ## [0.1.2] - 2026-12-10
 

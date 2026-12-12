@@ -41,9 +41,21 @@ use Magento\Checkout\Model\Session as CheckoutSession;
  */
 class AttributeVisibilityModifier extends AbstractEntityFormModifier
 {
+    /** Field data key: whether the attribute is required when it is shown */
     private const DATA_REQUIRED = 'mageos_cca_required';
+    /** Magewire 3 marker of an unticked box of a list */
     private const REMOVED_ITEM = '__rm__';
 
+    /**
+     * AttributeVisibilityModifier constructor.
+     *
+     * @param RuleProvider $ruleProvider
+     * @param VisibilityResolver $resolver
+     * @param AddressAttributeProvider $attributeProvider
+     * @param ValueNormalizer $normalizer
+     * @param CheckoutSession $checkoutSession
+     * @param ValidateRulesBuilder $rulesBuilder
+     */
     public function __construct(
         private readonly RuleProvider $ruleProvider,
         private readonly VisibilityResolver $resolver,
@@ -54,6 +66,12 @@ class AttributeVisibilityModifier extends AbstractEntityFormModifier
     ) {
     }
 
+    /**
+     * Register the listeners that set the visibility and display of the custom attributes.
+     *
+     * @param AbstractEntityForm $form
+     * @return AbstractEntityForm
+     */
     public function apply(AbstractEntityForm $form): AbstractEntityForm
     {
         // The form is always the first argument of a modification listener. Hooks pass more, also as named arguments (the
@@ -73,7 +91,7 @@ class AttributeVisibilityModifier extends AbstractEntityFormModifier
         $form->registerModificationListener('mageos_cca_visibility_submitting_magewire', 'form:submitting:magewire', $resolve);
         // Render time: also covers forms opened after boot (the new address dialog), whose checkbox groups must start as lists.
         $form->registerModificationListener('mageos_cca_visibility_build_magewire', 'form:build:magewire', $resolve);
-        if (!self::reEmitsLegacyHooks()) {
+        if (!$this->reEmitsLegacyHooks()) {
             // Hyvä Checkout 1.x: the 1.x address components dispatch only these. The alternative shipping form dispatches both;
             // resolving twice gives the same result.
             $form->registerModificationListener('mageos_cca_visibility_boot', 'form:boot', $resolve);
@@ -84,13 +102,22 @@ class AttributeVisibilityModifier extends AbstractEntityFormModifier
 
     /**
      * Whether Hyvä Checkout dispatches the bare 1.x hooks itself as deprecated copies of the `:magewire` hooks (Checkout 3).
+     *
      * A listener on them would then run twice and be reported by "Log Deprecated Form Hook Usage".
+     *
+     * @return bool
      */
-    private static function reEmitsLegacyHooks(): bool
+    private function reEmitsLegacyHooks(): bool
     {
         return method_exists(AbstractAddressForm::class, 'dispatchLegacyModificationHook');
     }
 
+    /**
+     * Render attributes set to radio buttons or checkboxes with the group renderer.
+     *
+     * @param EntityFormInterface $form
+     * @return EntityFormInterface
+     */
     private function applyChoiceDisplay(EntityFormInterface $form): EntityFormInterface
     {
         foreach ($this->attributeProvider->getUserDefined() as $code => $attribute) {
@@ -106,13 +133,26 @@ class AttributeVisibilityModifier extends AbstractEntityFormModifier
         return $form;
     }
 
+    /**
+     * Whether the attribute is shown as a group of checkboxes.
+     *
+     * @param object $attribute
+     * @return bool
+     */
     private function isCheckboxGroup(object $attribute): bool
     {
         return $this->rulesBuilder->getDisplay((string) $attribute->getFrontendInput(), (array) $attribute->getValidateRules())
             === ValidateRulesBuilder::DISPLAY_CHECKBOX;
     }
 
-    private function setHiddenClass(object $field, bool $hidden): void
+    /**
+     * Add or remove the wrapper class that hides a field.
+     *
+     * @param EntityFieldInterface $field
+     * @param bool $hidden
+     * @return void
+     */
+    private function setHiddenClass(EntityFieldInterface $field, bool $hidden): void
     {
         $classes = (array) ($field->getData(EntityFormElementInterface::CLASS_WRAPPER) ?? []);
         unset($classes['mageos_cca_hidden']);
@@ -122,6 +162,12 @@ class AttributeVisibilityModifier extends AbstractEntityFormModifier
         $field->setData(EntityFormElementInterface::CLASS_WRAPPER, $classes);
     }
 
+    /**
+     * Show, hide and clear the custom fields according to the rules and the customer group.
+     *
+     * @param EntityFormInterface $form
+     * @return EntityFormInterface
+     */
     private function resolve(EntityFormInterface $form): EntityFormInterface
     {
         $codes = [];
@@ -147,6 +193,9 @@ class AttributeVisibilityModifier extends AbstractEntityFormModifier
 
         foreach ($codes as $code) {
             $field = $form->getField($code);
+            if ($field === null) {
+                continue;
+            }
             // Whether the attribute is required when it is shown, remembered before the first change in this request
             $required = $field->getData(self::DATA_REQUIRED);
             if ($required === null) {
@@ -177,5 +226,4 @@ class AttributeVisibilityModifier extends AbstractEntityFormModifier
         }
         return $form;
     }
-
 }

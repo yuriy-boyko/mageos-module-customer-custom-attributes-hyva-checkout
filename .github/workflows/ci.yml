@@ -2,7 +2,11 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   checks:
@@ -13,10 +17,30 @@ jobs:
       matrix:
         php: ['8.3', '8.4', '8.5']
     steps:
-      - uses: actions/checkout@v4
-      - uses: shivammathur/setup-php@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: ${{ matrix.php }}
           extensions: dom
+          coverage: none
       - name: Checks
         run: dev/check.sh
+
+  coding-standard:
+    name: Magento coding standard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          coverage: none
+      # The standard only: the module's own dependencies include Hyvä Checkout, which public CI cannot install.
+      - name: Install the Magento coding standard
+        run: |
+          mkdir -p "$RUNNER_TEMP/phpcs"
+          composer init --no-interaction --name=ci/phpcs --working-dir="$RUNNER_TEMP/phpcs"
+          composer config --working-dir="$RUNNER_TEMP/phpcs" allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer require --working-dir="$RUNNER_TEMP/phpcs" --no-interaction --no-progress magento/magento-coding-standard
+      - name: Run PHPCS
+        run: '"$RUNNER_TEMP/phpcs/vendor/bin/phpcs"'

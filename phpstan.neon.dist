@@ -4,9 +4,9 @@
 #   vendor/bin/phpstan analyse -c vendor/mage-os/module-customer-custom-attributes-hyva-checkout/phpstan.neon.dist
 #   (or, with the package symlinked from a folder: -c packages/mageos-module-customer-custom-attributes-hyva-checkout/phpstan.neon.dist)
 #
-# Level 5, like the main module. Run it after every Hyvä Checkout update.
+# Level 8, like the main module. Run it after every Hyvä Checkout update.
 parameters:
-    level: 5
+    level: 8
     paths:
         - Magewire
         - Model

@@ -29,11 +29,19 @@ use Magewirephp\Magewire\Features\SupportMagewireBackwardsCompatibility\HandleBa
 #[HandleBackwardsCompatibility(enabled: false)]
 class CustomerAttributes extends Component implements EvaluationInterface
 {
+    /** Wire model prefix of the field values */
     private const PREFIX = 'values.';
 
     /** @var array<string, string|list<string>> attribute code => value */
     public array $values = [];
 
+    /**
+     * CustomerAttributes constructor.
+     *
+     * @param CheckoutSession $checkoutSession
+     * @param CustomerCheckoutAttributes $checkoutAttributes
+     * @param string $position
+     */
     public function __construct(
         private readonly CheckoutSession $checkoutSession,
         private readonly CustomerCheckoutAttributes $checkoutAttributes,
@@ -45,19 +53,31 @@ class CustomerAttributes extends Component implements EvaluationInterface
         }
     }
 
+    /**
+     * Prepare the quote values and fill the section.
+     *
+     * @return void
+     */
     public function mount(): void
     {
         $this->checkoutAttributes->initialize($this->checkoutSession->getQuote());
         $this->reload();
     }
 
+    /**
+     * Get the checkout position of the section.
+     *
+     * @return string
+     */
     public function getPosition(): string
     {
         return $this->position;
     }
 
     /**
-     * @return list<array<string, mixed>> the fields of this position for the template
+     * Get the fields of this position for the template.
+     *
+     * @return list<array<string,mixed>>
      */
     public function getFields(): array
     {
@@ -68,6 +88,11 @@ class CustomerAttributes extends Component implements EvaluationInterface
         return $fields;
     }
 
+    /**
+     * Read the values of this section from the quote again.
+     *
+     * @return void
+     */
     public function reload(): void
     {
         $values = [];
@@ -83,6 +108,10 @@ class CustomerAttributes extends Component implements EvaluationInterface
      * - Magewire 1 passes the whole array and the property name "values" (also for an update of one value);
      * - Magewire 3 passes one value and its attribute code for an update of "values.<code>", the item and "<code>.<n>" for an item
      *   of a list (a checkbox group), or the whole array and null.
+     *
+     * @param mixed $value
+     * @param mixed $key
+     * @return mixed
      */
     public function updatedValues(mixed $value, mixed $key = null): mixed
     {
@@ -113,6 +142,12 @@ class CustomerAttributes extends Component implements EvaluationInterface
         return $this->values;
     }
 
+    /**
+     * Block placing the order while a value of this section is missing or invalid.
+     *
+     * @param EvaluationResultFactory $resultFactory
+     * @return EvaluationResultInterface
+     */
     public function evaluateCompletion(EvaluationResultFactory $resultFactory): EvaluationResultInterface
     {
         $codes = $this->checkoutAttributes->getCodesForPosition($this->position);

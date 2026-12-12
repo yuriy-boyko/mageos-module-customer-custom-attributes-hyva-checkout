@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<ruleset name="MageOS_CustomerCustomAttributesHyvaCheckout">
+    <description>Magento coding standard for this module</description>
+    <file>.</file>
+    <exclude-pattern>vendor/*</exclude-pattern>
+    <!-- development tooling: not part of the Composer package -->
+    <exclude-pattern>dev/*</exclude-pattern>
+    <arg value="sp"/>
+    <rule ref="Magento2">
+        <!-- line length is not enforced in this module -->
+        <exclude name="Generic.Files.LineLength"/>
+    </rule>
+</ruleset>

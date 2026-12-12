@@ -17,10 +17,21 @@ use Magento\Framework\Event\ObserverInterface;
  */
 class RegisterModuleForHyvaConfig implements ObserverInterface
 {
+    /**
+     * RegisterModuleForHyvaConfig constructor.
+     *
+     * @param ComponentRegistrar $componentRegistrar
+     */
     public function __construct(private readonly ComponentRegistrar $componentRegistrar)
     {
     }
 
+    /**
+     * Add the module to the Hyvä theme configuration for Tailwind.
+     *
+     * @param Observer $observer
+     * @return void
+     */
     public function execute(Observer $observer): void
     {
         $config = $observer->getData('config');
