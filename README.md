@@ -58,6 +58,15 @@ bin/magento module:enable MageOS_CustomerCustomAttributesHyvaCheckout
 bin/magento setup:upgrade
 ```
 
+## Development
+
+`dev/check.sh` checks PHP syntax, XML and JSON and needs no store. PHPStan (`phpstan.neon.dist`) and the tests in `Test/Magento`
+need a store with Hyvä Checkout and the main module. From its Magento root:
+
+```bash
+vendor/bin/phpunit -c <module path>/phpunit.magento.xml.dist
+```
+
 ## Security
 
 Please report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).

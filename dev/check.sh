@@ -4,7 +4,9 @@
 #
 # Static analysis needs a store with Hyvä Checkout and the main module (Hyvä Checkout is not public, so CI cannot install it):
 #   vendor/bin/phpstan analyse -c vendor/mage-os/module-customer-custom-attributes-hyva-checkout/phpstan.neon.dist
-# Run it after every Hyvä Checkout update: it is what finds a changed signature of the Hyvä classes this package uses.
+# The tests in Test/Magento need the same kind of store (from a source checkout of this package, run from the Magento root):
+#   vendor/bin/phpunit -c <module path>/phpunit.magento.xml.dist
+# Run both after every Hyvä Checkout update: it is what finds a changed signature of the Hyvä classes this package uses.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

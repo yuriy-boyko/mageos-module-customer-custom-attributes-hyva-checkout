@@ -10,6 +10,9 @@ For what the module does, see the [user guide](https://github.com/mage-os-lab/mo
 
 ### Added
 - `SECURITY.md`: how to report a vulnerability.
+- Tests of the address form modifier, the checkout section component and the Hyvä config observer (`Test/Magento`; they need a
+  store with Hyvä Checkout, so CI does not run them).
+- `.mage-os-standards.json`: the result of the Mage-OS module-standards review.
 - CI runs the Magento coding standard (`phpcs.xml.dist`, line length not enforced); Dependabot keeps Composer and GitHub Actions
   current.
 

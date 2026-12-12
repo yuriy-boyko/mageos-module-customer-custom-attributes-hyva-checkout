@@ -3,3 +3,5 @@
 /dev                export-ignore
 /.gitattributes     export-ignore
 /.gitignore         export-ignore
+/.mage-os-standards.json export-ignore
+/phpunit.magento.xml.dist export-ignore

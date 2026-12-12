@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Tests of the classes that sit between Hyvä Checkout and the main module. They mock Magento and Hyvä Checkout classes, so they
+    run inside a Magento install that has both, from the Magento root:
+        vendor/bin/phpunit -c <module path>/phpunit.magento.xml.dist
+    CI cannot install Hyvä Checkout, so they do not run there.
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         bootstrap="dev/bootstrap-magento.php"
+         colors="true"
+         cacheDirectory="/tmp/mageos-cca-hyva-phpunit-cache"
+         failOnWarning="true"
+         failOnRisky="true">
+    <testsuites>
+        <testsuite name="magento">
+            <directory>Test/Magento</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

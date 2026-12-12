@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-12-12",
+  "skill_version": 2,
+  "target": "mage-os",
+  "areas": {
+    "identity": "pass",
+    "license": "pass",
+    "integrity": "pass",
+    "admin_ux": "n/a",
+    "ci": "partial",
+    "static_analysis": "pass",
+    "tests": "partial",
+    "security": "partial",
+    "documentation": "pass",
+    "hygiene": "pass"
+  },
+  "decisions": {
+    "ci.lowest_version_testing": {
+      "choice": "declined",
+      "date": "2026-12-12",
+      "reason": "Support is stated for Magento 2.4.9 only; README says older versions are not tested",
+      "ask_again": "next_run"
+    },
+    "static_analysis.phpstan_level": {
+      "choice": "level_8",
+      "date": "2026-12-12",
+      "ask_again": "next_run",
+      "level": 8,
+      "baseline_errors": 0
+    }
+  },
+  "notes": [
+    "No check-extension workflow and no composer audit: public CI cannot install Hyva Checkout (commercial)",
+    "Test/Magento and PHPStan run only in a store that has Hyva Checkout and the main module, not in CI",
+    "No integration tests of its own; the main module's browser tests exercise the checkout"
+  ]
+}
